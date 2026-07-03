@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de OBED N'DRI, développeur web." />
+  <meta name="color-scheme" content="light dark" />
+  <title>OBED N'DRI | Développeur Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --bg-2: #eef2ff;
+      --panel: rgba(255, 255, 255, 0.74);
+      --panel-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.08);
+      --accent: #4f46e5;
+      --accent-2: #7c3aed;
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --container: 1120px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090b11;
+        --bg-2: #111827;
+        --panel: rgba(17, 24, 39, 0.72);
+        --panel-solid: #111827;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --line: rgba(255, 255, 255, 0.08);
+        --accent: #8b8cff;
+        --accent-2: #7c3aed;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.34);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 36%),
+        radial-gradient(circle at top right, color-mix(in srgb, var(--accent-2) 15%, transparent) 0%, transparent 30%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 38%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .logo-badge {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 96px 0 72px;
+      display: grid;
+      gap: 28px;
+      align-items: center;
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      margin: 0;
+      max-width: 10ch;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-text {
+      max-width: 650px;
+      margin: 22px 0 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border-color: transparent;
+    }
+
+    .btn-secondary {
+      background: color-mix(in srgb, var(--panel-solid) 82%, transparent);
+      color: var(--text);
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      background: color-mix(in srgb, var(--panel-solid) 70%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .section {
+      padding: 28px 0 72px;
+    }
+
+    .section h2 {
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .section p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .card-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+    }
+
+    .card-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card-links a {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skills span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--panel-solid) 82%, transparent);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .contact-email {
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .footer {
+      padding: 22px 0 42px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 72px;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#home" class="logo">
+        <span class="logo-badge" aria-hidden="true"></span>
+        OBED N'DRI
+      </a>
+      <div class="nav-links">
+        <a href="#about">À propos</a>
+        <a href="#projects">Projets</a>
+        <a href="#skills">Compétences</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <p class="eyebrow">Développeur web</p>
+        <h1>Des expériences numériques sobres, élégantes et efficaces.</h1>
+        <p class="hero-text">
+          Je suis OBED N'DRI, développeur web basé à Bouaké. Je conçois des interfaces modernes,
+          rapides et faciles à utiliser, avec une attention particulière au détail et à la lisibilité.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Résumé du profil">
+        <h2>Profil</h2>
+        <p>Développeur web orienté front-end, design propre et expérience utilisateur.</p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>3+</strong>
+            <span>Projets mis en avant</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Responsive design</span>
+          </div>
+          <div class="stat">
+            <strong>UI</strong>
+            <span>Interface soignée</span>
+          </div>
+          <div class="stat">
+            <strong>Web</strong>
+            <span>Sites modernes</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section container" id="about">
+      <h2>À propos</h2>
+      <p>
+        Je développe des sites web minimalistes et professionnels, pensés pour présenter une image
+        sérieuse tout en restant rapides et agréables à parcourir. Mon style favori combine sobriété,
+        contraste maîtrisé et structure claire.
+      </p>
+    </section>
+
+    <section class="section container" id="projects">
+      <h2>Projets sélectionnés</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <span class="card-tag">Web app</span>
+          <h3>Gestion de tâches</h3>
+          <p>Application simple pour organiser les tâches avec une interface claire et rapide.</p>
+          <p class="card-meta">HTML • CSS • JavaScript</p>
+          <div class="card-links">
+            <a href="#">GitHub</a>
+            <a href="#">Démo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Portfolio</span>
+          <h3>Site personnel</h3>
+          <p>Portfolio minimaliste pour présenter mes compétences, projets et moyens de contact.</p>
+          <p class="card-meta">HTML • CSS • Responsive Design</p>
+          <div class="card-links">
+            <a href="#">GitHub</a>
+            <a href="#">Démo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Landing page</span>
+          <h3>Page de présentation</h3>
+          <p>Landing page moderne conçue pour mettre en valeur un service ou une activité.</p>
+          <p class="card-meta">HTML • CSS • UI Design</p>
+          <div class="card-links">
+            <a href="#">GitHub</a>
+            <a href="#">Démo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <h2>Compétences</h2>
+      <div class="skills">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Responsive Design</span>
+        <span>Git & GitHub</span>
+        <span>UI/UX</span>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <p>
+          Tu peux me contacter pour un projet, une collaboration ou une opportunité professionnelle.
+        </p>
+        <a class="contact-email" href="mailto:obedndri55@gmail.com">obedndri55@gmail.com</a>
+        <a href="mailto:obedndri55@gmail.com?subject=Contact%20depuis%20mon%20portfolio" class="btn btn-primary">
+          Envoyer un e-mail
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 OBED N'DRI. Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
